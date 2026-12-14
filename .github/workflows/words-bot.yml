@@ -1,0 +1,36 @@
+name: Бот слів
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: words-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/bot.mjs
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_IDS: ${{ vars.ADMIN_IDS }}
+      - name: Зберегти нові слова
+        run: |
+          if ! git diff --quiet words.txt; then
+            git config user.name "words-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add words.txt
+            git commit -m "Оновлення слів через бота"
+            git push
+          fi

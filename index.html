@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шпигун</title>
+<meta name="claude:search" content="Безкоштовна гра для компанії «Шпигун» українською, без реклами. Телефон передають по колу: всі бачать одне слово, а шпигун ні, і за питаннями треба його викрити. Понад 3000 слів у 22 темах (айтішники, медицина, будівельники, офіс тощо) і трьох рівнях складності, таймер, свої слова і файли зі словами. Темний нуарний стиль з карткою-досьє, схоже на Spyfall чи «Хто шпигун».">
+<meta name="theme-color" content="#141012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<style>
+:root{color-scheme:dark;--bg:#141012;--panel:#201a1c;--line:#3b3134;--ink:#f5eee6;--mute:#b9aca4;--red:#e8393c;--redd:#b8262a;--file:#dcbc7d;--fileD:#c7a463;--fileInk:#2b2013}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--file);outline-offset:2px}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+section[hidden]{display:none!important}
+.hero{position:relative;margin:0 -16px;height:min(36vh,300px);min-height:210px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2326 0%,var(--bg) 70%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:16px;bottom:14px;font-size:clamp(40px,11vw,56px);font-weight:800;letter-spacing:-.01em}
+.hero p{position:absolute;left:16px;top:16px;margin:0;color:var(--mute);font-size:14px;max-width:40%}
+.blk{margin-top:22px}
+.blk>h3{font-size:15px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.blk>h3 small{font:600 14px Manrope,sans-serif;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.st span{display:block;font-size:13px;color:var(--mute)}
+.st b{display:block;font:800 30px Unbounded,sans-serif;margin:2px 0 6px}
+.st div{display:flex;gap:6px}
+.st button{flex:1;height:44px;border-radius:12px;border:0;background:#2e2528;font-size:22px;font-weight:800}
+.st button:active{background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip i{font-style:normal;color:var(--mute);font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--file);border-color:var(--file);color:var(--fileInk)}
+.chip[aria-pressed=true] i{color:#6b5634}
+.lv .chip{flex:1;justify-content:center}
+.links{display:flex;gap:14px}
+.lnk{background:none;border:0;color:var(--file);font-weight:600;padding:6px 0;font-size:14px;min-height:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.row p{margin:0}.row p small{display:block;color:var(--mute);font-size:13px}
+.sw{flex:none;width:56px;height:34px;border-radius:99px;border:0;background:#3a3033;position:relative}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:left .2s}
+.sw[aria-checked=true]{background:var(--red)}.sw[aria-checked=true]::after{left:26px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:10px}
+summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--file);font-weight:800}
+details[open] summary::after{content:"−"}
+.dd{padding:0 14px 14px}
+.dd p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+input,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+.bar>div{max-width:528px;margin:0 auto;display:flex;gap:10px}
+.big{flex:1;min-height:58px;border:0;border-radius:18px;background:var(--red);color:#fff;font:800 18px Unbounded,sans-serif;box-shadow:0 8px 24px #e8393c40}
+.big:active{background:var(--redd)}
+.big.alt{background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--ink);flex:.7;font-size:14px}
+.bar .big{font-size:clamp(14px,4.2vw,18px);padding:0 10px}
+.big:disabled{opacity:.45}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.top .lnk{font-size:15px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--file)}.dots i.now{background:var(--red)}
+.who{text-align:center;margin:22px 0 34px}
+.who span{color:var(--mute);font-size:15px}
+.who h2{font-size:clamp(30px,9vw,44px);margin-top:6px;overflow-wrap:anywhere}
+.card{position:relative;display:block;width:100%;border:0;padding:0;background:none;aspect-ratio:4/3.3;max-height:52vh;margin:0 auto}
+.card .f{position:absolute;inset:0;border-radius:6px 22px 22px 22px;background:linear-gradient(160deg,var(--file),var(--fileD));color:var(--fileInk);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;box-shadow:0 18px 40px #0008,inset 0 -6px 0 #0000001a}
+.card .f::before{content:"";position:absolute;left:0;top:-16px;width:42%;height:24px;border-radius:10px 14px 0 0;background:var(--file)}
+.card .stamp{font:800 15px Unbounded,sans-serif;color:var(--redd);border:3px solid var(--redd);border-radius:8px;padding:6px 12px;transform:rotate(-6deg);opacity:.85}
+.card .f p{margin:14px 0 0;font-weight:600;font-size:15px;opacity:.75}
+.card .w{font:800 clamp(28px,8.5vw,44px)/1.08 Unbounded,sans-serif;overflow-wrap:anywhere;hyphens:auto}
+.card .lab{font-weight:800;font-size:13px;opacity:.65;margin-bottom:8px}
+.card .cat{margin-top:12px;font-weight:600;font-size:15px}
+.card.spy .f{background:linear-gradient(160deg,#2a1416,#170b0c);color:var(--ink);border:2px solid var(--red)}
+.card.spy .f::before{background:#2a1416;border:2px solid var(--red);border-bottom:0}
+.card.spy .w{color:var(--red)}
+.card svg{width:84px;height:84px;margin-bottom:8px}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:18px 0 0}
+.ring{position:relative;width:min(72vw,300px);aspect-ratio:1;margin:18px auto 8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--panel)}
+.ring .fg{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:800 clamp(44px,14vw,64px) Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.ring span{color:var(--mute);font-size:14px}
+.first{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;margin-top:12px}
+.first b{color:var(--file);font-size:20px}
+.tips{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{background:var(--panel);border-radius:14px;padding:10px 14px;color:var(--mute);font-size:15px}
+.tips li b{color:var(--ink)}
+.small{display:flex;gap:10px;margin-top:12px}
+.small button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.res{text-align:center;margin-top:24px}
+.res .k{color:var(--mute);font-size:15px}
+.res h2{font-size:clamp(28px,8vw,40px);margin:6px 0 20px;overflow-wrap:anywhere}
+.res .spyn{color:var(--red)}
+.res .wd{display:inline-block;background:var(--file);color:var(--fileInk);border-radius:16px;padding:14px 22px;margin:6px 0 4px}
+.res .wd h2{margin:0}
+.vote{text-align:center;margin-top:30px}
+.vote h2{font-size:clamp(26px,7.5vw,36px);margin-bottom:12px}
+.vote p{color:var(--mute);margin:0 auto;max-width:34em}
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:88%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:26px;margin-bottom:14px}
+.sheet ol{padding-left:22px;margin:0}.sheet li{margin-bottom:10px}
+.sheet p{color:var(--mute)}
+.sheet .big{width:100%;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home">
+  <div class="hero">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient>
+        <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3a2a"/><stop offset="1" stop-color="#2a2019"/></linearGradient>
+      </defs>
+      <path d="M210 0h16v34h-16z" fill="#0c090a"/>
+      <path d="M190 34h56l12 22h-80z" fill="#2b2224"/>
+      <path d="M180 56h76l120 244H60z" fill="url(#cone)"/>
+      <ellipse cx="218" cy="56" rx="38" ry="5" fill="#ffe9bd"/>
+      <ellipse cx="300" cy="292" rx="120" ry="12" fill="#000" opacity=".35"/>
+      <path d="M200 300c0-60 22-112 62-126l58-6c44 8 66 70 66 132z" fill="url(#coat)"/>
+      <path d="M262 174l28 70 30-76z" fill="#1d1613"/>
+      <path d="M262 174l-14 40 34 10zM320 168l22 36-30 22z" fill="#5c4733"/>
+      <path d="M248 128c0-30 18-50 44-50s44 20 44 50-18 46-44 46-44-16-44-46z" fill="#e3b892"/>
+      <path d="M292 78c26 0 44 20 44 50 0 30-18 46-44 46 18-6 28-24 28-46s-10-42-28-50z" fill="#c4977a"/>
+      <path d="M228 96c18-8 112-8 130 0 6 4-2 10-10 10H238c-8 0-16-6-10-10z" fill="#1b1514"/>
+      <path d="M252 96c2-30 18-48 40-48s38 18 40 48z" fill="#2a211e"/>
+      <path d="M254 86h76v8h-76z" fill="#e8393c"/>
+      <rect x="256" y="114" width="32" height="20" rx="7" fill="#0f0b0b"/>
+      <rect x="296" y="114" width="32" height="20" rx="7" fill="#0f0b0b"/>
+      <path d="M288 120h8" stroke="#0f0b0b" stroke-width="4"/>
+      <path d="M262 118l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M302 118l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M276 156c10 4 22 4 32 0" stroke="#8a5a48" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M240 172c18 18 86 18 104 0l-6 30c-30 14-62 14-92 0z" fill="#5c4733"/>
+    </svg>
+    <h1>Шпигун</h1>
+    <p>Один телефон по колу. Без реклами.</p>
+  </div>
+
+  <div class="blk">
+    <div class="steps">
+      <div class="st"><span>Гравці</span><b id="vN">5</b><div><button data-k="n" data-d="-1" aria-label="Менше гравців">−</button><button data-k="n" data-d="1" aria-label="Більше гравців">+</button></div></div>
+      <div class="st"><span>Шпигуни</span><b id="vS">1</b><div><button data-k="spies" data-d="-1" aria-label="Менше шпигунів">−</button><button data-k="spies" data-d="1" aria-label="Більше шпигунів">+</button></div></div>
+      <div class="st"><span>Хвилин</span><b id="vM">5</b><div><button data-k="min" data-d="-1" aria-label="Менше хвилин">−</button><button data-k="min" data-d="1" aria-label="Більше хвилин">+</button></div></div>
+    </div>
+    <details id="namesBox"><summary>Імена гравців</summary><div class="dd"><p>Необов'язково, але так веселіше: картка покаже, кому передати телефон.</p><div class="names" id="names"></div></div></details>
+  </div>
+
+  <div class="blk">
+    <h3>Складність слів</h3>
+    <div class="chips lv" id="lv"></div>
+  </div>
+
+  <div class="blk">
+    <h3>Теми <small id="pc"></small></h3>
+    <div class="links"><button class="lnk" id="allC">Вибрати всі</button><button class="lnk" id="noneC">Зняти всі</button></div>
+    <div class="chips" id="cats"></div>
+  </div>
+
+  <div class="blk">
+    <div class="row"><p>Підказка шпигуну<small>Шпигун бачить тему слова</small></p><button class="sw" id="hint" role="switch" aria-checked="false" aria-label="Підказка шпигуну"></button></div>
+    <details id="custBox"><summary>Свої слова</summary><div class="dd"><p>Слова вашої компанії, через кому або з нового рядка. З'являться темою «Свої слова».</p><textarea id="custom" placeholder="Кавоварка на третьому поверсі, Квартальний звіт, Корпоратив у Карпатах"></textarea>
+<p style="margin-top:14px">Або завантажте файл .txt зі словами: теми в квадратних дужках, рівні «легкі:», «середні:», «важкі:».</p>
+<div class="links"><button class="lnk" id="exAdd">Завантажити файл</button><button class="lnk" id="exDel" hidden>Видалити завантажені</button></div>
+<p id="exInfo" style="margin:6px 0 0"></p><input type="file" id="exFile" accept=".txt,text/plain" hidden></div></details>
+    <div class="links" style="margin-top:12px"><button class="lnk" id="rulesBtn">Правила гри</button><button class="lnk" id="resetUsed">Почати слова з нуля</button></div>
+  </div>
+</section>
+
+<section id="deal" hidden>
+  <div class="top"><button class="lnk" data-go="home">← Меню</button><div class="dots" id="dots"></div></div>
+  <div class="who"><span id="dealStep"></span><h2 id="dealName"></h2></div>
+  <button class="card" id="card"><div class="f" id="cardF"></div></button>
+  <p class="hint" id="dealHint"></p>
+</section>
+
+<section id="play" hidden>
+  <div class="top"><button class="lnk" data-go="home">← Меню</button><span style="color:var(--mute);font-size:14px" id="playInfo"></span></div>
+  <div id="clock">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg><div><b id="time">5:00</b><span id="tState">йде гра</span></div></div>
+    <div class="small"><button id="pause">Пауза</button><button id="plus">+1 хвилина</button></div>
+    <div class="first">Першим питає <b id="firstP"></b></div>
+    <ul class="tips">
+      <li><b>Питайте по черзі</b>: хто відповів, той питає наступного.</li>
+      <li><b>Шпигун</b> може будь-коли зупинити гру й назвати слово.</li>
+      <li><b>Підозрюєте когось?</b> Голосуйте достроково.</li>
+    </ul>
+  </div>
+  <div class="vote" id="voteBox" hidden>
+    <h2>Голосування!</h2>
+    <p>На рахунок «три» кожен показує пальцем на того, кого вважає шпигуном. Викритий шпигун має ще один шанс: назвати слово.</p>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div class="top"><button class="lnk" data-go="home">← Меню</button></div>
+  <div class="res">
+    <div class="k" id="spyK">Шпигун</div>
+    <h2 class="spyn" id="spyNames"></h2>
+    <div class="k">Слово було</div>
+    <div class="wd"><h2 id="endWord"></h2></div>
+    <div class="k" id="endCat"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="bar"><div id="barIn"></div></div>
+
+<div class="modal" id="rules" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rT">
+  <h2 id="rT">Як грати</h2>
+  <ol>
+    <li><b>Роздача.</b> Телефон іде по колу. Кожен натискає на картку, запам'ятовує і ховає її. Усі мирні бачать <b>одне й те саме слово</b>, а шпигун бачить лише «Ти шпигун».</li>
+    <li><b>Питання.</b> Запускається таймер. Гравці по черзі питають одне одного про слово: «Ти часто з цим стикаєшся?», «Це можна взяти з собою?». Відповідай так, щоб свої зрозуміли, що ти знаєш слово, а шпигун не здогадався.</li>
+    <li><b>Шпигун</b> вслухається, вдає своїм і пробує вгадати слово. Будь-коли він може зупинити гру і назвати його: вгадав — шпигун виграв, ні — виграли мирні.</li>
+    <li><b>Голосування.</b> Його можна почати достроково, а коли таймер скінчився — обов'язково. Усі одночасно показують на підозрюваного. Вказали на шпигуна — він має останній шанс назвати слово. Вказали на мирного — шпигун виграв.</li>
+    <li><b>Кілька шпигунів</b> не знають одне одного. Мирні мають знайти хоча б одного.</li>
+  </ol>
+  <p>Порада: не питайте надто прямо, бо шпигун одразу все зрозуміє. І не відповідайте надто туманно, бо підозрюватимуть вас.</p>
+  <button class="big" id="rulesOk">Зрозуміло</button>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const LV=[['e','Легкі','легкі'],['m','Середні','середні'],['h','Важкі','важкі']];
+const $=s=>document.querySelector(s);
+const st={get(k,d){try{const v=localStorage.getItem('spy.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('spy.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const split=s=>[...new Set(String(s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean))];
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const CUSTOM='Свої слова';
+
+// Формат файлу: [Тема], далі рядки «легкі: ...», «середні: ...», «важкі: ...». Без рівня слова йдуть у «середні».
+function parse(text,def){
+  const out=new Map();let cur=null,lv='m';
+  for(let line of String(text).replace(/^﻿/,'').split(/\r?\n/)){
+    line=line.trim();if(!line||line.startsWith('#'))continue;
+    const t=line.match(/^\[(.+)\]$/);
+    if(t){cur=t[1].trim();lv='m';if(!out.has(cur))out.set(cur,{n:cur,e:[],m:[],h:[]});continue}
+    const l=line.match(/^(легк\S*|середн\S*|важк\S*|easy|medium|hard)\s*:(.*)$/i);
+    if(l){const w=l[1].toLowerCase();lv=/^(легк|easy)/.test(w)?'e':/^(важк|hard)/.test(w)?'h':'m';line=l[2]}
+    if(!cur){cur=def||'Мої слова';if(!out.has(cur))out.set(cur,{n:cur,e:[],m:[],h:[]})}
+    out.get(cur)[lv].push(...split(line));
+  }
+  for(const c of out.values())for(const k of ['e','m','h'])c[k]=[...new Set(c[k])];
+  return [...out.values()].filter(c=>c.e.length+c.m.length+c.h.length);
+}
+const size=c=>c.e.length+c.m.length+c.h.length;
+
+let BASE=[],EXTRA=parse(st.get('extra',''),'Мій файл'),CATS=[];
+let S=Object.assign({n:5,spies:1,min:5,lv:['e','m'],cats:null,known:[],hint:false,names:[],custom:''},st.get('cfg',{}));
+if(S.v!==2){S.v=2;S.cats=null;S.known=[]}
+let used=new Set(st.get('used',[]));
+let G=null,tick=null,ac=null,ready=false;
+const save=()=>st.set('cfg',S);
+const spMax=()=>Math.max(1,Math.min(3,Math.floor((S.n-1)/2)));
+const lim={n:[3,20],spies:[1,3],min:[1,15]};
+const nm=i=>(S.names[i]||'').trim()||'Гравець '+(i+1);
+
+function buildCats(){
+  const m=new Map(BASE.map(c=>[c.n,{...c}]));
+  for(const c of EXTRA){const o=m.get(c.n);if(o){for(const k of ['e','m','h'])o[k]=[...new Set([...o[k],...c[k]])]}else m.set(c.n,{...c})}
+  CATS=[...m.values()];
+  const names=CATS.map(c=>c.n);
+  if(!S.cats)S.cats=names.slice();
+  else for(const n of names)if(!S.known.includes(n)&&!S.cats.includes(n))S.cats.push(n);
+  S.known=names;save();
+}
+function pool(){
+  const out=[];
+  for(const c of CATS){
+    if(!S.cats.includes(c.n))continue;
+    for(const [k] of LV) if(S.lv.includes(k)) c[k].forEach(w=>out.push({w,c:c.n,k:c.n+':'+w}));
+  }
+  if(S.cats.includes(CUSTOM)) split(S.custom).forEach(w=>out.push({w,c:CUSTOM,k:'custom:'+w}));
+  const seen=new Set();return out.filter(x=>!seen.has(x.k)&&seen.add(x.k));
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+
+function renderHome(){
+  S.spies=Math.min(S.spies,spMax());
+  $('#vN').textContent=S.n;$('#vS').textContent=S.spies;$('#vM').textContent=S.min;
+  $('#lv').innerHTML=LV.map(([k,t])=>`<button class="chip" data-lv="${k}" aria-pressed="${S.lv.includes(k)}">${t}</button>`).join('');
+  const cnt=c=>LV.filter(l=>S.lv.includes(l[0])).reduce((a,l)=>a+c[l[0]].length,0);
+  $('#cats').innerHTML=[...CATS.map(c=>[c.n,cnt(c)]),[CUSTOM,split(S.custom).length]].map(([n,k],i)=>`<button class="chip" data-cat="${i}" aria-pressed="${S.cats.includes(n)}">${esc(n)} <i>${k}</i></button>`).join('');
+  const p=pool().length;
+  $('#pc').textContent=ready?p+' '+plural(p,'слово','слова','слів')+' у грі':'завантаження слів…';
+  $('#hint').setAttribute('aria-checked',S.hint);
+  const box=$('#names');
+  if(box.children.length!==S.n){box.innerHTML=Array.from({length:S.n},(_,i)=>`<input id="nm${i}" data-i="${i}" placeholder="Гравець ${i+1}" value="${esc(S.names[i]||'')}" maxlength="24" autocomplete="off">`).join('')}
+  if(document.activeElement!==$('#custom'))$('#custom').value=S.custom;
+  const ex=EXTRA.reduce((a,c)=>a+size(c),0);
+  $('#exInfo').textContent=EXTRA.length?`Завантажено з файлу: ${EXTRA.map(c=>c.n).join(', ')} (${ex} ${plural(ex,'слово','слова','слів')})`:'';
+  $('#exDel').hidden=!EXTRA.length;
+  bar([['Почати гру','go',!p]]);
+}
+function bar(btns){
+  $('#barIn').innerHTML=btns.map(([t,a,dis,alt])=>`<button class="big${alt?' alt':''}" data-a="${a}"${dis?' disabled':''}>${t}</button>`).join('');
+}
+function show(id){for(const s of document.querySelectorAll('.app>section'))s.hidden=s.id!==id;window.scrollTo(0,0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+
+function newGame(){
+  const p=pool();
+  if(!p.length){toast('Виберіть хоча б одну тему і рівень');return}
+  let fresh=p.filter(x=>!used.has(x.k));
+  if(!fresh.length){p.forEach(x=>used.delete(x.k));fresh=p;toast('Слова в цих темах закінчились, починаємо по новому колу')}
+  const pick=fresh[rnd(fresh.length)];
+  used.add(pick.k);st.set('used',[...used].slice(-8000));
+  const idx=[...Array(S.n).keys()],spies=[];
+  for(let i=0;i<S.spies;i++)spies.push(idx.splice(rnd(idx.length),1)[0]);
+  G={w:pick.w,c:pick.c,spies,names:Array.from({length:S.n},(_,i)=>nm(i)),i:0,open:false,ph:'deal',first:rnd(S.n),left:S.min*60000,total:S.min*60000,run:false,at:0,hint:S.hint};
+  try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}ac&&ac.resume()}catch(e){}
+  renderDeal();
+}
+const spySvg=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46c4-4 68-4 72 0 2 4-4 6-8 6H22c-4 0-10-2-8-6z" fill="#e8393c"/><path d="M28 46c0-20 10-32 22-32s22 12 22 32z" fill="#e8393c"/><rect x="26" y="58" width="20" height="13" rx="5" fill="#f5eee6"/><rect x="54" y="58" width="20" height="13" rx="5" fill="#f5eee6"/><path d="M46 63h8" stroke="#f5eee6" stroke-width="3"/><path d="M38 84c8 4 16 4 24 0" stroke="#f5eee6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+function renderDeal(){
+  show('deal');G.ph='deal';
+  const n=G.names.length,me=G.i,spy=G.spies.includes(me);
+  $('#dots').innerHTML=G.names.map((_,i)=>`<i class="${i<me?'on':i===me?'now':''}"></i>`).join('');
+  $('#dealStep').textContent=`Гравець ${me+1} з ${n}`;
+  $('#dealName').textContent=G.names[me];
+  const card=$('#card'),f=$('#cardF');
+  card.classList.toggle('spy',G.open&&spy);
+  card.setAttribute('aria-label',G.open?'Картка відкрита':'Відкрити картку');
+  const nextT=me<n-1?'Сховати і передати':'Сховати і почати';
+  if(!G.open){
+    f.innerHTML=`<div class="stamp">ЦІЛКОМ ТАЄМНО</div><p>Натисни, щоб подивитись.<br>Інші — не підглядайте!</p>`;
+    $('#dealHint').textContent=`Передай телефон: ${G.names[me]}`;
+    bar([['Відкрити картку','open']]);
+  }else if(spy){
+    const others=G.spies.length>1?`<p>Шпигунів у грі: ${G.spies.length}. Ви не знаєте одне одного.</p>`:'';
+    f.innerHTML=spySvg+`<div class="w">Ти шпигун</div><p style="opacity:1;color:var(--mute)">${G.hint?'Тема: <b style="color:var(--ink)">'+esc(G.c)+'</b>':'Вгадай слово з розмов і не видай себе'}</p>${others}`;
+    $('#dealHint').textContent='Запам\'ятай і сховай картку';
+    bar([[nextT,'next']]);
+  }else{
+    f.innerHTML=`<div class="lab">СЛОВО</div><div class="w">${esc(G.w)}</div><div class="cat">Тема: ${esc(G.c)}</div>`;
+    $('#dealHint').textContent='Запам\'ятай і сховай картку';
+    bar([[nextT,'next']]);
+  }
+}
+function nextCard(){G.open=false;if(G.i<G.names.length-1){G.i++;renderDeal()}else startPlay()}
+function startPlay(){G.ph='play';G.run=true;G.at=Date.now()+G.left;renderPlay()}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function renderPlay(){
+  show('play');
+  $('#playInfo').textContent=`${G.names.length} ${plural(G.names.length,'гравець','гравці','гравців')}, ${G.spies.length} ${plural(G.spies.length,'шпигун','шпигуни','шпигунів')}`;
+  $('#firstP').textContent=G.names[G.first];
+  const vote=G.ph==='vote';
+  $('#clock').hidden=vote;$('#voteBox').hidden=!vote;
+  if(vote)bar([['Показати шпигуна','reveal']]);
+  else bar([['Голосувати','vote',false,true],['Показати шпигуна','reveal']]);
+  draw();clearInterval(tick);tick=setInterval(draw,250);
+}
+function draw(){
+  if(!G||G.ph!=='play')return;
+  if(G.run)G.left=G.at-Date.now();
+  if(G.left<=0){G.left=0;G.run=false;timeUp();return}
+  $('#time').textContent=fmt(G.left);
+  $('#tState').textContent=G.run?'йде гра':'пауза';
+  $('#pause').textContent=G.run?'Пауза':'Продовжити';
+  const c=2*Math.PI*52,a=$('#arc');a.style.strokeDasharray=c;a.style.strokeDashoffset=c*(1-G.left/G.total);
+}
+function beep(){
+  try{if(!ac)return;const t=ac.currentTime;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.4,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.28);o.start(t+d);o.stop(t+d+.3)})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+}
+function timeUp(){clearInterval(tick);beep();G.ph='vote';renderPlay()}
+function reveal(){
+  clearInterval(tick);G.ph='end';show('end');
+  $('#spyK').textContent=G.spies.length>1?'Шпигуни':'Шпигун';
+  $('#spyNames').textContent=G.spies.map(i=>G.names[i]).join(', ');
+  $('#endWord').textContent=G.w;
+  $('#endCat').textContent='Тема: '+G.c;
+  bar([['Меню','home',false,true],['Ще раунд','again']]);
+}
+let confirmT=0;
+function act(a){
+  if(a==='go'||a==='again'){S.names=S.names.slice(0,S.n);save();newGame()}
+  else if(a==='open'){G.open=true;renderDeal()}
+  else if(a==='next')nextCard();
+  else if(a==='vote'){G.run=false;G.ph='vote';renderPlay()}
+  else if(a==='reveal'){
+    if(G.ph==='play'&&Date.now()-confirmT>3000){confirmT=Date.now();toast('Натисніть ще раз, щоб показати шпигуна');return}
+    reveal()
+  }
+  else if(a==='home')goHome();
+}
+function goHome(){clearInterval(tick);G=null;show('home');renderHome()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)return act(b.dataset.a);
+  if(b.dataset.go)return goHome();
+  if(b.dataset.k){const k=b.dataset.k,[lo,hi]=lim[k];S[k]=Math.min(k==='spies'?spMax():hi,Math.max(lo,S[k]+ +b.dataset.d));save();renderHome();return}
+  if(b.dataset.lv){const k=b.dataset.lv;S.lv=S.lv.includes(k)?S.lv.filter(x=>x!==k):[...S.lv,k];save();renderHome();return}
+  if(b.dataset.cat){const i=+b.dataset.cat,k=i<CATS.length?CATS[i].n:CUSTOM;S.cats=S.cats.includes(k)?S.cats.filter(x=>x!==k):[...S.cats,k];save();renderHome();return}
+  if(b.id==='allC'){S.cats=[...CATS.map(c=>c.n),...(split(S.custom).length?[CUSTOM]:[])];save();renderHome()}
+  else if(b.id==='noneC'){S.cats=[];save();renderHome()}
+  else if(b.id==='hint'){S.hint=!S.hint;save();renderHome()}
+  else if(b.id==='card'){if(!G.open)act('open')}
+  else if(b.id==='pause'){if(G.run){G.left=G.at-Date.now();G.run=false}else{G.at=Date.now()+G.left;G.run=true}draw()}
+  else if(b.id==='plus'){G.left+=60000;G.total=Math.max(G.total,G.left);if(G.run)G.at+=60000;draw()}
+  else if(b.id==='rulesBtn'){$('#rules').hidden=false;$('#rulesOk').focus()}
+  else if(b.id==='rulesOk'){$('#rules').hidden=true}
+  else if(b.id==='resetUsed'){used=new Set();st.set('used',[]);toast('Готово: усі слова знову доступні')}
+  else if(b.id==='exAdd'){$('#exFile').click()}
+  else if(b.id==='exDel'){st.set('extra','');EXTRA=[];buildCats();renderHome();toast('Завантажені слова видалено')}
+});
+$('#exFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let text='';try{text=await f.text()}catch(err){toast('Не вдалося прочитати файл');return}
+  const add=parse(text,f.name.replace(/\.[^.]+$/,'')||'Мій файл');
+  const n=add.reduce((a,c)=>a+size(c),0);
+  if(!n){toast('У файлі не знайшлося слів');return}
+  const all=(st.get('extra','')||'')+'\n'+text.replace(/^(?!\s*\[)/,'['+(add[0]?add[0].n:'Мій файл')+']\n');
+  st.set('extra',all);EXTRA=parse(all,'Мій файл');buildCats();renderHome();
+  toast(`Додано ${n} ${plural(n,'слово','слова','слів')}: ${add.map(c=>c.n).join(', ')}`);
+});
+$('#rules').addEventListener('click',e=>{if(e.target.id==='rules')e.currentTarget.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#rules').hidden=true});
+$('#names').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value;save()});
+$('#custom').addEventListener('input',e=>{const had=split(S.custom).length;S.custom=e.target.value;if(!had&&split(S.custom).length&&!S.cats.includes(CUSTOM))S.cats.push(CUSTOM);save();renderHome()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+
+async function loadWords(){
+  let text='';
+  try{const r=await fetch('words.txt',{cache:'no-cache'});if(!r.ok)throw 0;text=await r.text();st.set('wordsCache',text)}
+  catch(e){text=st.get('wordsCache','')}
+  BASE=parse(text,'Слова');
+  if(!BASE.length&&!EXTRA.length)toast('Не вдалося завантажити слова. Перевірте інтернет.');
+  ready=true;buildCats();
+}
+async function boot(d){
+  if(d&&d.S)S=Object.assign(S,d.S);
+  BASE=parse(st.get('wordsCache',''),'Слова');buildCats();renderHome();
+  if(d&&d.G){G=d.G;if(G.ph==='deal')renderDeal();else if(G.ph==='end')reveal();else{if(G.run)G.at=Date.now()+G.left;renderPlay()}}
+  if(!st.get('seenRules',false)){$('#rules').hidden=false;st.set('seenRules',true)}
+  await loadWords();
+  if(!G)renderHome();
+}
+window.claude?.hot?.snapshot?.(()=>({S,G}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.addEventListener('load',()=>{const t=window.Telegram&&window.Telegram.WebApp;if(t&&t.initData!==undefined){try{t.ready();t.expand();t.setHeaderColor&&t.setHeaderColor('#141012');t.setBackgroundColor&&t.setBackgroundColor('#141012')}catch(e){}}});
+}
+</script>
+</body>
+</html>
