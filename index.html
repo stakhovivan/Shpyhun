@@ -444,8 +444,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 async function loadWords(){
   let text='';
-  try{const r=await fetch('words.txt',{cache:'no-cache'});if(!r.ok)throw 0;text=await r.text();st.set('wordsCache',text)}
-  catch(e){text=st.get('wordsCache','')}
+  // У застосунку для Android спершу пробуємо свіжі слова з сайту гри, потім вбудовані.
+  const urls=location.hostname==='appassets.androidplatform.net'?['https://stakhovivan.github.io/Shpyhun/words.txt','words.txt']:['words.txt'];
+  for(const u of urls){
+    try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;const t=await r.text();if(!parse(t,'Слова').length)throw 0;text=t;st.set('wordsCache',text);break}catch(e){}
+  }
+  if(!text)text=st.get('wordsCache','');
   BASE=parse(text,'Слова');
   if(!BASE.length&&!EXTRA.length)toast('Не вдалося завантажити слова. Перевірте інтернет.');
   ready=true;buildCats();

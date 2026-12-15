@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- капелюх -->
+    <path android:fillColor="#E8393C" android:pathData="M24,52 C28,48 80,48 84,52 C86,56 80,58 76,58 L32,58 C28,58 22,56 24,52 Z" />
+    <path android:fillColor="#E8393C" android:pathData="M36,52 C36,36 44,27 54,27 C64,27 72,36 72,52 Z" />
+    <path android:fillColor="#141012" android:pathData="M36,45 L72,45 L72,49 L36,49 Z" />
+    <!-- окуляри -->
+    <path android:fillColor="#F5EEE6" android:pathData="M34,64 L50,64 Q52,64 52,66 L52,72 Q52,75 49,75 L36,75 Q33,75 33,72 L33,66 Q33,64 35,64 Z" />
+    <path android:fillColor="#F5EEE6" android:pathData="M58,64 L74,64 Q76,64 76,66 L76,72 Q76,75 73,75 L60,75 Q57,75 57,72 L57,66 Q57,64 59,64 Z" />
+    <path android:fillColor="#F5EEE6" android:pathData="M51,67 L58,67 L58,70 L51,70 Z" />
+    <path android:strokeColor="#F5EEE6" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M46,84 Q54,88 62,84" />
+</vector>
